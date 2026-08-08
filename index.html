@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Smart Message Box</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+
+        min-height: 100vh;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        padding: 20px;
+
+        background: radial-gradient(
+            circle at top left,
+            #6c63ff 0%,
+            transparent 35%
+          ),
+          radial-gradient(circle at bottom right, #00d4ff 0%, transparent 35%),
+          #0f172a;
+      }
+
+      /* Main container */
+
+      .container {
+        width: 450px;
+        max-width: 100%;
+
+        padding: 30px;
+
+        border-radius: 24px;
+
+        background: rgba(255, 255, 255, 0.12);
+
+        border: 1px solid rgba(255, 255, 255, 0.2);
+
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35),
+          inset 0 1px 1px rgba(255, 255, 255, 0.15);
+
+        color: white;
+      }
+
+      /* Header */
+
+      .header {
+        text-align: center;
+
+        margin-bottom: 25px;
+      }
+
+      .icon {
+        width: 60px;
+        height: 60px;
+
+        margin: 0 auto 15px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        border-radius: 18px;
+
+        font-size: 28px;
+
+        background: linear-gradient(135deg, #7c3aed, #06b6d4);
+
+        box-shadow: 0 10px 25px rgba(6, 182, 212, 0.25);
+      }
+
+      h2 {
+        font-size: 28px;
+
+        margin-bottom: 6px;
+      }
+
+      .subtitle {
+        color: rgba(255, 255, 255, 0.65);
+
+        font-size: 14px;
+      }
+
+      /* Character limit */
+
+      .limit {
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+
+        margin-bottom: 10px;
+
+        font-size: 13px;
+
+        color: rgba(255, 255, 255, 0.65);
+      }
+
+      .limit span:last-child {
+        color: #67e8f9;
+
+        font-weight: 600;
+      }
+
+      /* Textarea */
+
+      textarea {
+        width: 100%;
+
+        height: 180px;
+
+        padding: 18px;
+
+        resize: none;
+
+        outline: none;
+
+        border: 2px solid rgba(255, 255, 255, 0.12);
+
+        border-radius: 16px;
+
+        background: rgba(15, 23, 42, 0.65);
+
+        color: white;
+
+        font-family: inherit;
+
+        font-size: 15px;
+
+        line-height: 1.6;
+
+        transition: all 0.3s ease;
+      }
+
+      textarea::placeholder {
+        color: rgba(255, 255, 255, 0.35);
+      }
+
+      textarea:focus {
+        border-color: #22d3ee;
+
+        box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.1);
+      }
+
+      /* Bottom section */
+
+      .bottom-section {
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: center;
+
+        margin-top: 18px;
+      }
+
+      /* Counter */
+
+      .counter-box {
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 4px;
+      }
+
+      .counter {
+        font-size: 18px;
+
+        font-weight: 700;
+
+        color: white;
+
+        transition: color 0.3s ease;
+      }
+
+      .remaining {
+        font-size: 12px;
+
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      /* Send button */
+
+      .send-button {
+        width: 100%;
+
+        margin-top: 15px;
+
+        padding: 12px;
+
+        border: none;
+        border-radius: 12px;
+
+        background: linear-gradient(135deg, #7c3aed, #06b6d4);
+
+        color: white;
+
+        font-family: inherit;
+
+        font-size: 16px;
+        font-weight: 700;
+
+        cursor: pointer;
+
+        transition: all 0.3s ease;
+
+        box-shadow: 0 10px 25px rgba(6, 182, 212, 0.25);
+      }
+
+      .send-button:hover {
+        transform: translateY(-3px);
+
+        box-shadow: 0 15px 30px rgba(6, 182, 212, 0.4);
+      }
+
+      .send-button:active {
+        transform: translateY(0);
+      }
+
+      /* Success message */
+
+      .success {
+        width: 100%;
+
+        margin-top: 15px;
+
+        padding: 12px;
+
+        border-radius: 12px;
+
+        background: rgba(34, 197, 94, 0.12);
+
+        border: 0 15px 30px rgba(6, 182, 212, 0.4);
+
+        color: #86efac;
+
+        font-size: 14px;
+
+        font-weight: 600;
+
+        text-align: center;
+
+        display: none;
+
+        align-items: center;
+        justify-content: center;
+      }
+
+      .success.show {
+        display: flex;
+      }
+
+      /* Mobile */
+
+      @media (max-width: 480px) {
+        .container {
+          padding: 22px;
+        }
+
+        h2 {
+          font-size: 24px;
+        }
+
+        textarea {
+          height: 160px;
+        }
+
+        .limit {
+          font-size: 12px;
+        }
+
+        .send-button {
+          padding: 14px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- Header -->
+
+      <div class="header">
+        <h2>Send a Message</h2>
+
+        <p class="subtitle">Write your message and send it instantly</p>
+      </div>
+
+      <!-- Character Limit -->
+
+      <div class="limit">
+        <span> Message </span>
+
+        <span> Maximum 200 characters </span>
+      </div>
+
+      <!-- Message -->
+
+      <textarea
+        id="message"
+        maxlength="200"
+        placeholder="Type your message here..."
+      ></textarea>
+      <!-- Counter + Progress -->
+      <div class="bottom-section">
+        <div class="counter-box">
+          <div id="counter" class="counter">0 / 200</div>
+
+          <div id="remaining" class="remaining">200 characters remaining</div>
+        </div>
+        <!-- Send Button -->
+        <button type="button" id="sendButton" class="send-button">
+          Send Message
+        </button>
+
+        <!-- Success Message -->
+        <div id="success" class="success">Message sent successfully!</div>
+
+        <script>
+          /* Send Message */
+
+          sendButton.addEventListener('click', function () {
+            const text = message.value.trim()
+
+            /* Check empty message */
+
+            if (text === '') {
+              warning.classList.add('show')
+
+              success.classList.remove('show')
+
+              message.focus()
+
+              return
+            }
+
+            /*
+
+          Message is ready to send.
+
+          For now, this displays a success
+          message in the browser.
+
+          You can connect your backend/API
+          here when you want real delivery.
+
+        */
+
+            console.log('Message sent:', text)
+
+            /* Show success */
+
+            success.classList.add('show')
+
+            warning.classList.remove('show')
+
+            /* Clear textarea */
+
+            message.value = ''
+
+            /* Reset counter */
+
+            counter.textContent = '0 / 200'
+
+            remaining.textContent = '200 characters remaining'
+
+            /* Remove success message */
+
+            setTimeout(function () {
+              success.classList.remove('show')
+            }, 3000)
+          })
+        </script>
+      </div>
+    </div>
+  </body>
+</html>
